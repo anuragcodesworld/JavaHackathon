@@ -1,6 +1,5 @@
 package AttendanceDashboard;
 
-import java.io.PrintWriter;
 import java.util.Map;
 
 public class CorrelationReport extends AbstractReport {
@@ -10,10 +9,11 @@ public class CorrelationReport extends AbstractReport {
     }
 
     @Override
-    public void generate(String filename) throws Exception {
+    public void generate() throws Exception {
         double[] attendance = new double[data.size()];
         double[] marks = new double[data.size()];
         int i = 0;
+
         for (Metrics m : data.values()) {
             attendance[i] = m.getAttendancePercentage();
             marks[i] = m.getMarks();
@@ -22,12 +22,11 @@ public class CorrelationReport extends AbstractReport {
 
         double correlation = calculateCorrelation(attendance, marks);
 
-        try (PrintWriter writer = new PrintWriter(filename)) {
-            writer.println("Attendance-Marks Correlation Analysis");
-            writer.println("====================================");
-            writer.printf("Correlation Coefficient (r): %.4f%n", correlation);
-            writer.println(getInterpretation(correlation));
-        }
+        // CLI OUTPUT INSTEAD OF FILE
+        System.out.println("Attendance-Marks Correlation Analysis");
+        System.out.println("====================================");
+        System.out.printf("Correlation Coefficient (r): %.4f%n", correlation);
+        System.out.println(getInterpretation(correlation));
     }
 
     private double calculateCorrelation(double[] x, double[] y) {
@@ -44,7 +43,10 @@ public class CorrelationReport extends AbstractReport {
         }
 
         double numerator = n * sumXY - sumX * sumY;
-        double denominator = Math.sqrt((n * sumX2 - sumX * sumX) * (n * sumY2 - sumY * sumY));
+        double denominator = Math.sqrt(
+                (n * sumX2 - sumX * sumX) *
+                (n * sumY2 - sumY * sumY)
+        );
 
         if (denominator == 0) return 0;
         return numerator / denominator;

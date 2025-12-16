@@ -1,6 +1,5 @@
 package AttendanceDashboard;
 
-import java.io.PrintWriter;
 import java.util.Map;
 
 public class DefaultersReport extends AbstractReport {
@@ -12,20 +11,24 @@ public class DefaultersReport extends AbstractReport {
     }
 
     @Override
-    public void generate(String filename) throws Exception {
-        try (PrintWriter writer = new PrintWriter(filename)) {
-            writer.println("Student ID,Name,Attendance %,Marks,Reason");
-            for (Map.Entry<Student, Metrics> entry : data.entrySet()) {
-                Student student = entry.getKey();
-                Metrics metrics = entry.getValue();
-                if (riskStrategy.isAtRisk(metrics)) {
-                    writer.printf("%s,%s,%.2f,%.2f,%s%n",
-                            student.getId(),
-                            student.getName(),
-                            metrics.getAttendancePercentage(),
-                            metrics.getMarks(),
-                            riskStrategy.getReason(metrics));
-                }
+    public void generate() throws Exception {
+
+        // CLI OUTPUT INSTEAD OF CSV FILE
+        System.out.println("Student ID\tName\tAttendance %\tMarks\tReason");
+
+        for (Map.Entry<Student, Metrics> entry : data.entrySet()) {
+            Student student = entry.getKey();
+            Metrics metrics = entry.getValue();
+
+            if (riskStrategy.isAtRisk(metrics)) {
+                System.out.printf(
+                        "%s\t%s\t%.2f\t\t%.2f\t%s%n",
+                        student.getId(),
+                        student.getName(),
+                        metrics.getAttendancePercentage(),
+                        metrics.getMarks(),
+                        riskStrategy.getReason(metrics)
+                );
             }
         }
     }

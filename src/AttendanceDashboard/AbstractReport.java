@@ -9,5 +9,6 @@ public abstract class AbstractReport {
         this.data = data;
     }
 
-    public abstract void generate(String filename) throws Exception;
+    // CLI-based report generation (no file output)
+    public abstract void generate() throws Exception;
 }

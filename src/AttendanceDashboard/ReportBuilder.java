@@ -15,19 +15,17 @@ public class ReportBuilder {
         return this;
     }
 
-    public void buildCorrelationReport(String filename) throws Exception {
+    public void buildCorrelationReport() throws Exception {
         AbstractReport report = new CorrelationReport(data);
-        report.generate(filename);
-        System.out.println("Generated: " + filename);
+        report.generate();   // CLI output
     }
 
-    public void buildDefaultersReport(String filename) throws Exception {
+    public void buildDefaultersReport() throws Exception {
         if (riskStrategy == null) {
             System.out.println("Risk strategy not set!");
             return;
         }
         AbstractReport report = new DefaultersReport(data, riskStrategy);
-        report.generate(filename);
-        System.out.println("Generated: " + filename);
+        report.generate();   // CLI output
     }
 }
